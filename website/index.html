@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VidGrab: save videos from YouTube, Instagram and X on Android</title>
+<meta name="description" content="A free Android app that downloads videos and MP3s from YouTube, Instagram and X, up to 4K. Everything runs on your phone. No server, no account, no ads.">
+<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0E" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="VidGrab">
+<meta property="og:description" content="Save videos from YouTube, Instagram and X on Android. Up to 4K, MP3, playlists. Runs entirely on your phone.">
+<meta property="og:image" content="https://vidgrab.nahraf.tech/assets/og.png">
+<meta property="og:url" content="https://vidgrab.nahraf.tech">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Apply the saved theme before paint so the page doesn't flash.
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="VidGrab home">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 108 108"><path d="M37 37 54 53 71 37M37 56 54 72 71 56"/></svg></span>
+    <span>VidGrab</span>
+  </a>
+  <nav class="links">
+    <a href="#how">How it works</a>
+    <a href="#speed">Speed</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/urraf/vidgrab" rel="noopener">Source</a>
+  </nav>
+  <button class="theme" id="theme" aria-label="Switch light or dark">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7v10a5 5 0 0 0 0-10Z" class="fill"/></svg>
+  </button>
+  <a class="btn btn-small" href="#get">Download</a>
+</header>
+
+<main id="top">
+
+<!-- ============================================================ hero -->
+<section class="hero">
+  <div class="hero-head">
+    <p class="kicker mono"><span class="dot"></span> Android app · v1.0.0 · free</p>
+    <h1 class="split">Save the video.<br>Not the <em>link</em>.</h1>
+  </div>
+  <div class="hero-copy">
+    <p class="lede">VidGrab downloads videos and music from YouTube, Instagram and X, up to 4K. It all happens on your phone. There is no server in the middle, no account and no ads.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/urraf/vidgrab/releases/latest/download/VidGrab.apk" data-apk>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+        Download APK
+      </a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+    <p class="meta mono">64 MB · Android 10 or newer · <a href="#get">other versions</a></p>
+  </div>
+
+  <div class="hero-stage">
+    <div class="phone" aria-label="VidGrab running: a video is shared, a quality is picked and it downloads">
+      <div class="screen">
+        <video id="demo" src="assets/demo.mp4" poster="assets/screens/qualities.webp" muted loop playsinline autoplay preload="metadata"></video>
+      </div>
+    </div>
+
+    <div class="float-card" aria-hidden="true">
+      <div class="fc-top">
+        <span class="fc-thumb"></span>
+        <div>
+          <b>Big Buck Bunny</b>
+          <span class="mono muted">1080p · 60fps</span>
+        </div>
+        <span class="fc-pause"></span>
+      </div>
+      <div class="fc-segs" id="heroSegs"></div>
+      <div class="fc-row mono">
+        <span><b id="heroMb">0</b> MB of 255 MB</span>
+        <span id="heroPct">0%</span>
+      </div>
+      <div class="fc-row mono muted">
+        <span>16 connections</span>
+        <span id="heroEta">~25 s left</span>
+      </div>
+    </div>
+
+    <div class="float-tag mono" aria-hidden="true">100% on the phone</div>
+  </div>
+</section>
+
+<!-- ============================================================ ticker -->
+<div class="ticker mono" aria-hidden="true">
+  <div class="ticker-track">
+    <span>2160p 4K</span><span>1440p</span><span>1080p 60fps</span><span>720p</span><span>MP3 320 kbps</span><span>M4A</span><span>Playlists</span><span>Shorts</span><span>Reels</span><span>X videos</span><span>Pause &amp; resume</span><span>16 connections</span>
+    <span>2160p 4K</span><span>1440p</span><span>1080p 60fps</span><span>720p</span><span>MP3 320 kbps</span><span>M4A</span><span>Playlists</span><span>Shorts</span><span>Reels</span><span>X videos</span><span>Pause &amp; resume</span><span>16 connections</span>
+  </div>
+</div>
+
+<!-- ============================================================ how -->
+<section class="how" id="how">
+  <div class="section-head reveal">
+    <p class="label mono">01 / How it works</p>
+    <h2>Share. Pick. Done.</h2>
+  </div>
+
+  <div class="how-grid">
+    <div class="how-phone">
+      <div class="phone phone-sm">
+        <div class="screen" id="howScreen">
+          <!-- step 0: an HTML share sheet, animated -->
+          <div class="layer share active" data-layer="0">
+            <div class="player">
+              <span class="play"></span>
+              <span class="player-bar"><i></i></span>
+            </div>
+            <div class="sheet">
+              <span class="grip"></span>
+              <p class="sheet-title">Share</p>
+              <div class="apps">
+                <span class="app"><i style="--c:#5B8DEF"></i>Messages</span>
+                <span class="app"><i style="--c:#3DB46D"></i>Chat</span>
+                <span class="app"><i style="--c:#9A9A94"></i>Copy link</span>
+                <span class="app vg"><i><svg viewBox="0 0 108 108"><path d="M37 37 54 53 71 37M37 56 54 72 71 56"/></svg></i>VidGrab</span>
+              </div>
+              <span class="tap"></span>
+            </div>
+          </div>
+          <img class="layer" data-layer="1" src="assets/screens/lookup.webp" alt="VidGrab showing the video preview while it looks up qualities" loading="lazy">
+          <img class="layer" data-layer="2" src="assets/screens/qualities.webp" alt="Quality list from 2160p to 144p, each with size and download time" loading="lazy">
+          <img class="layer" data-layer="3" src="assets/screens/downloading.webp" alt="Downloads screen: 23 MB of 255 MB over 16 connections" loading="lazy">
+          <img class="layer" data-layer="4" src="assets/screens/paused.webp" alt="A paused download at 71 percent" loading="lazy">
+          <img class="layer" data-layer="5" src="assets/screens/history.webp" alt="Finished downloads with Share and Open buttons" loading="lazy">
+        </div>
+      </div>
+      <ol class="dots" id="howDots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+    </div>
+
+    <ol class="steps">
+      <li class="step" data-step="0">
+        <span class="num mono">01</span>
+        <h3>Share it to VidGrab</h3>
+        <p>In YouTube, Instagram, X or your browser, tap Share and pick VidGrab. Or copy the link and tap Paste. Playlists work too.</p>
+      </li>
+      <li class="step" data-step="1">
+        <span class="num mono">02</span>
+        <h3>See it straight away</h3>
+        <p>The title and thumbnail show up instantly while VidGrab reads every available quality. That takes about 4 seconds.</p>
+      </li>
+      <li class="step" data-step="2">
+        <span class="num mono">03</span>
+        <h3>Know before you tap</h3>
+        <p>Every quality shows its file size and how long it will take on your connection. The time guess learns from your own downloads, on Wi-Fi and mobile data separately.</p>
+      </li>
+      <li class="step" data-step="3">
+        <span class="num mono">04</span>
+        <h3>16 parts at once</h3>
+        <p>Each file is split into 16 pieces that download side by side. You see the megabytes, the speed and the time left as it goes.</p>
+      </li>
+      <li class="step" data-step="4">
+        <span class="num mono">05</span>
+        <h3>Pause whenever</h3>
+        <p>Pause, lose signal, even close the app. Resume later and it carries on from where it stopped, not from zero.</p>
+      </li>
+      <li class="step" data-step="5">
+        <span class="num mono">06</span>
+        <h3>In your gallery</h3>
+        <p>Videos land in Movies/VidGrab and songs in Music/VidGrab, with title and cover art. Share or open them from the app.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ speed -->
+<section class="speed" id="speed">
+  <div class="section-head reveal">
+    <p class="label mono">02 / Speed</p>
+    <h2>One pipe is slow.<br>So it uses sixteen.</h2>
+    <p class="sub">YouTube limits how fast each single connection can go. VidGrab opens 16 of them to the same file and stitches the pieces back together.</p>
+  </div>
+
+  <div class="race reveal" id="race">
+    <div class="race-row">
+      <div class="race-label">
+        <b>1 connection</b>
+        <span class="mono muted">how most apps do it</span>
+      </div>
+      <div class="bar single"><i id="raceOne"></i></div>
+      <span class="time mono" id="tOne">0 s</span>
+    </div>
+    <div class="race-row">
+      <div class="race-label">
+        <b>16 connections</b>
+        <span class="mono muted">VidGrab</span>
+      </div>
+      <div class="bar multi" id="raceMulti"></div>
+      <span class="time mono accent" id="tMulti">0 s</span>
+    </div>
+    <div class="race-foot">
+      <p class="mono muted">245 MB video, same phone, same Wi-Fi. Measured, not made up. Playback 5× faster than real time.</p>
+      <button class="btn btn-ghost btn-small" id="raceAgain">Run again</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat reveal">
+      <span class="big mono"><span data-count="25">0</span><small>s</small></span>
+      <p>to download 245 MB, down from 40 s on one connection</p>
+    </div>
+    <div class="stat reveal">
+      <span class="big mono"><span data-count="4">0</span><small>s</small></span>
+      <p>to read a YouTube link, down from about 12 s, using a faster way of asking YouTube</p>
+    </div>
+    <div class="stat reveal">
+      <span class="big mono"><span data-count="0">0</span></span>
+      <p>servers. Your links never leave your phone except to go to the site itself</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ features -->
+<section class="features">
+  <div class="section-head reveal">
+    <p class="label mono">03 / What's inside</p>
+    <h2>Small app. Whole toolbox.</h2>
+  </div>
+  <div class="grid">
+    <article class="card reveal">
+      <span class="tag mono">VIDEO</span>
+      <h3>Up to 4K and 60fps</h3>
+      <p>Every quality the site offers, from 144p to 2160p. H.264 by default so it plays everywhere, VP9 and AV1 when that's all there is.</p>
+    </article>
+    <article class="card reveal">
+      <span class="tag mono">AUDIO</span>
+      <h3>MP3 up to 320 kbps</h3>
+      <p>Or keep the original M4A with no conversion at all. Title and album art are written into the file.</p>
+    </article>
+    <article class="card reveal">
+      <span class="tag mono">PLAYLISTS</span>
+      <h3>Whole playlists</h3>
+      <p>Share a playlist link and pick the videos you want. They queue up and download two at a time.</p>
+    </article>
+    <article class="card reveal">
+      <span class="tag mono">PRIVATE</span>
+      <h3>Nothing leaves the phone</h3>
+      <p>No account, no tracking, no ads. If a post needs a login you can sign in once, and that login stays on your phone.</p>
+    </article>
+    <article class="card reveal">
+      <span class="tag mono">ENGINE</span>
+      <h3>Fixes itself</h3>
+      <p>Sites change all the time. The download engine checks for a new version once a day and updates on its own.</p>
+    </article>
+    <article class="card reveal">
+      <span class="tag mono">OPEN</span>
+      <h3>Open source</h3>
+      <p>Built on yt-dlp, FFmpeg and aria2c, running right on Android. Read every line on GitHub.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ gallery -->
+<section class="gallery">
+  <div class="section-head reveal">
+    <p class="label mono">04 / Screens</p>
+    <h2>Looks like a tool, not a casino.</h2>
+  </div>
+  <div class="strip" id="strip">
+    <figure><img src="assets/screens/result.webp" alt="Home screen with a fetched video" loading="lazy"><figcaption class="mono">Home</figcaption></figure>
+    <figure><img src="assets/screens/qualities.webp" alt="Video qualities" loading="lazy"><figcaption class="mono">Qualities</figcaption></figure>
+    <figure><img src="assets/screens/audio.webp" alt="Audio formats" loading="lazy"><figcaption class="mono">Audio only</figcaption></figure>
+    <figure><img src="assets/screens/downloading.webp" alt="Two downloads in progress" loading="lazy"><figcaption class="mono">Downloading</figcaption></figure>
+    <figure><img src="assets/screens/paused.webp" alt="Paused download" loading="lazy"><figcaption class="mono">Paused</figcaption></figure>
+    <figure><img src="assets/screens/history.webp" alt="Download history" loading="lazy"><figcaption class="mono">History</figcaption></figure>
+    <figure><img src="assets/screens/settings.webp" alt="Settings" loading="lazy"><figcaption class="mono">Settings</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ download -->
+<section class="get" id="get">
+  <div class="get-inner">
+    <div class="get-copy reveal">
+      <p class="label mono">05 / Get it</p>
+      <h2>Download VidGrab</h2>
+      <p>Google Play doesn't allow apps like this, so you install it straight from here. It takes a minute.</p>
+      <a class="btn btn-invert" href="https://github.com/urraf/vidgrab/releases/latest/download/VidGrab.apk" data-apk>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+        VidGrab.apk · 64 MB
+      </a>
+      <p class="mono small">For almost every phone made since 2017.</p>
+      <ul class="alt mono">
+        <li><a href="https://github.com/urraf/vidgrab/releases/latest/download/VidGrab-32bit.apk">VidGrab-32bit.apk</a> <span>56 MB · older phones</span></li>
+        <li><a href="https://github.com/urraf/vidgrab/releases/latest/download/VidGrab-universal.apk">VidGrab-universal.apk</a> <span>224 MB · if unsure</span></li>
+        <li><a href="https://github.com/urraf/vidgrab/releases">All releases</a> <span>GitHub</span></li>
+      </ul>
+    </div>
+    <ol class="install reveal">
+      <li><span class="mono">1</span><div><b>Download the APK</b><p>Tap the button. Chrome may ask if you want to keep the file; say yes.</p></div></li>
+      <li><span class="mono">2</span><div><b>Open it</b><p>Android asks to allow installs from your browser the first time. Allow it, then go back.</p></div></li>
+      <li><span class="mono">3</span><div><b>Install</b><p>Open VidGrab once. Then share any video to it.</p></div></li>
+      <li class="cert mono">Signing certificate SHA-256<br><code>ab1fd17d…ae318</code><br>Every update is signed with the same key.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ faq -->
+<section class="faq" id="faq">
+  <div class="section-head reveal">
+    <p class="label mono">06 / Questions</p>
+    <h2>Fair questions</h2>
+  </div>
+  <div class="qa">
+    <details class="reveal"><summary>Is it really free?</summary><p>Yes. No ads, no paid version, no account. It's a side project and it's open source.</p></details>
+    <details class="reveal"><summary>Why isn't it on the Play Store?</summary><p>Google doesn't allow apps that download from YouTube. That's why you install the APK from this page or from GitHub.</p></details>
+    <details class="reveal"><summary>Why is the app 64 MB?</summary><p>It carries the whole download engine with it: Python, yt-dlp, FFmpeg and aria2c. That's what lets it work without any server.</p></details>
+    <details class="reveal"><summary>Which file should I download?</summary><p>VidGrab.apk works on nearly every phone from the last eight years. If it won't install, try the 32-bit file. If you're not sure, the universal one works everywhere but is bigger.</p></details>
+    <details class="reveal"><summary>A video won't download. What now?</summary><p>Open Settings and tap Update next to the engine. Sites change how they serve video, and the engine usually catches up within a day or two. Private Instagram posts need you to sign in first.</p></details>
+    <details class="reveal"><summary>Is downloading videos legal?</summary><p>It depends on the video and where you live. Keep it to things you have the right to save: your own uploads, Creative Commons or public domain videos, or stuff the owner said you can keep.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 108 108"><path d="M37 37 54 53 71 37M37 56 54 72 71 56"/></svg></span>
+      <span>VidGrab</span>
+    </a>
+    <p class="mono muted">Made by <a href="https://nahraf.tech">nahraf</a> · <a href="https://github.com/urraf/vidgrab">GitHub</a></p>
+  </div>
+  <p class="fine">VidGrab is not affiliated with YouTube, Instagram, X or their owners. Their names are used only to say which sites the app works with. Download only content you have the right to keep, and follow each site's terms.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
